@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+    <title><%= title %></title>
+  </head>
+  <body>
+    <nav><%= title %></nav>
+    <main>
+      <p>Hi <%= name %>,</p>
+
+      <p>
+        We&apos;re excited to let you know that our latest collection is here —
+        fresh styles and must-have picks you&apos;ll love!
+      </p>
+
+      <p>Here&apos;s a sneak peek at what&apos;s new:</p>
+      <ul>
+        <% for (item of items) { %>
+        <li><span><%= item.title%></span> &ndash; <%= item.description%></li>
+        <% } %>
+      </ul>
+
+      <% if (typeof collectionLink != 'undefined') { %>
+      <p>
+        Explore the full collection here:
+        <a href="http://<%= collectionLink %>"><%= collectionLink%></a>
+      </p>
+      <% } %> <% if (includeFreeShipping) { %>
+      <p>
+        Order today and enjoy free shipping on all new arrivals until
+        <span style="white-space: nowrap"> <%= freeShippingDeadline %>. </span>
+      </p>
+      <% } %>
+
+      <p>
+        Thank you for being part of our community — we can&apos;t wait for you
+        to enjoy these latest additions.
+      </p>
+      <p>
+        Best regards,<br />
+        Daniel Cole<br />
+        Customer Experience Manager<br />
+        UrbanEdge Lifestyle<br />
+        <a href="mailto:<%= supportEmail %>"><%= supportEmail %></a> |
+        <a href="tel:<%= supportPhone %>"><%= supportPhone %></a>
+      </p>
+    </main>
+
+    <footer>
+      <p>UrbanEdge Lifestyle</p>
+      <p>123 Market Street, New York, NY 10001</p>
+      <a href="mailto:<%= supportEmail %>"><%= supportEmail %></a> |
+      <a href="tel:<%= supportPhone %>"><%= supportPhone %></a> |
+      <a href="http://<%= websiteUrl %>"><%= websiteUrl %></a>
+    </footer>
+  </body>
+</html>
